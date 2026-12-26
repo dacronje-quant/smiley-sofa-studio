@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smiley Sofa Studio — Bubble Paws: The Rainbow Kingdom</title>
+  <meta name="description" content="Cozy, offline, ad-free games made for children and families. Home of Bubble Paws: The Rainbow Kingdom.">
+  <link rel="icon" type="image/png" href="bubble-paws/assets/icon-512.png">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8f4ff;
+      --bg-warm: #fff8f2;
+      --card: #ffffff;
+      --ink: #2c1e3d;
+      --muted: #5c4b72;
+      --accent: #7a52c7;
+      --accent-dark: #5e38a8;
+      --border: #e5daf7;
+      --pill-bg: #f2ebff;
+      --pill-ink: #513096;
+      --green-bg: #eefaf2;
+      --green-ink: #1e6b3f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(180deg, #efe8ff 0%, var(--bg) 32%, var(--bg-warm) 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.5rem 0 1.5rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(44, 30, 61, 0.14);
+    }
+    nav {
+      display: flex;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+    nav a {
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav a:hover { text-decoration: underline; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(44, 30, 61, 0.08);
+    }
+    .hero-banner {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .hero-body {
+      padding: 1.75rem 1.75rem 2rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      box-shadow: 0 6px 18px rgba(44, 30, 61, 0.16);
+      flex-shrink: 0;
+    }
+    .hero-text {
+      flex: 1 1 280px;
+    }
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .badges li {
+      background: var(--pill-bg);
+      color: var(--pill-ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.28rem 0.8rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .badges li.highlight {
+      background: var(--green-bg);
+      color: var(--green-ink);
+      border-color: #c8ebd4;
+    }
+    section.card {
+      margin-top: 1.75rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem;
+      box-shadow: 0 8px 24px rgba(44, 30, 61, 0.05);
+    }
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.35rem;
+      color: var(--accent-dark);
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .feature {
+      background: #faf7ff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+    }
+    .feature h3 {
+      margin: 0 0 0.3rem;
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
+    .feature p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+    .gallery figure {
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #faf7ff;
+    }
+    .gallery img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .gallery figcaption {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .cta-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.15rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: var(--pill-bg);
+      color: var(--pill-ink);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: #e8ddff; }
+    footer {
+      margin-top: 2.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    footer a {
+      color: var(--accent-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 680px) {
+      .gallery { grid-template-columns: 1fr; }
+      .hero-body, section.card { padding: 1.25rem; }
+      .app-icon { width: 76px; height: 76px; border-radius: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <img src="bubble-paws/assets/icon-512.png" alt="Bubble Paws icon" width="40" height="40">
+        <span>Smiley Sofa Studio</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="bubble-paws/privacy-policy.html">Privacy Policy</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <article class="hero">
+        <img class="hero-banner" src="bubble-paws/assets/feature-graphic-1024x500.png" alt="Bubble Paws: The Rainbow Kingdom" width="1024" height="500">
+        <div class="hero-body">
+          <img class="app-icon" src="bubble-paws/assets/icon-512.png" alt="Bubble Paws app icon" width="96" height="96">
+          <div class="hero-text">
+            <h1>Bubble Paws: The Rainbow Kingdom</h1>
+            <p class="subtitle">
+              A cozy 3D side-on kitten adventure crafted by Smiley Sofa Studio for children aged 4 to 10.
+              Blow friendship bubbles, brighten shy animals, and befriend 12 gentle giants across a handcrafted storybook world.
+            </p>
+            <ul class="badges">
+              <li class="highlight">Ages 4–10</li>
+              <li class="highlight">100% Offline</li>
+              <li class="highlight">Paid Once</li>
+              <li>No Ads</li>
+              <li>No In-App Purchases</li>
+              <li>No Data Collected</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <section class="card" id="about">
+        <h2>Made for Little Hands &amp; Peace of Mind</h2>
+        <p>
+          Play as Marshmallow or Phoebe on a gentle quest to reunite their family and cheer up the Rainbow Kingdom.
+          Every menu, puzzle, map, and sticker book is designed to work through friendly pictures and voice narration — with no reading required and no game over.
+        </p>
+        <div class="features">
+          <div class="feature">
+            <h3>12 Lands &amp; 104 Rooms</h3>
+            <p>Explore Sparkle Gardens, Crystal Caverns, Coral Lagoon, Sunny Dunes, Frosty Peaks, Starlight Sky, and the cozy Cat House.</p>
+          </div>
+          <div class="feature">
+            <h3>12 Gentle Giants</h3>
+            <p>Cheer up shy, grumpy, and sleepy giants — including a sailor octopus, fountain elephant, and grumpy goose — with friendship bubbles.</p>
+          </div>
+          <div class="feature">
+            <h3>Parent-Locked Settings</h3>
+            <p>Hold the locked gear icon to adjust music, sound effects, voice volume, puzzle and adventure difficulty, vibration, and touch controls.</p>
+          </div>
+          <div class="feature">
+            <h3>Play Your Way</h3>
+            <p>Supports touch screens, Bluetooth gamepads, and keyboards. Progress is saved strictly on your device with no cloud backup or accounts.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="screenshots">
+        <h2>Inside the Rainbow Kingdom</h2>
+        <div class="gallery">
+          <figure>
+            <img src="bubble-paws/assets/01-title.png" alt="Bubble Paws title screen with Marshmallow on the rainbow planet" width="1920" height="1080" loading="lazy">
+            <figcaption>Spin the little planet on the title screen</figcaption>
+          </figure>
+          <figure>
+            <img src="bubble-paws/assets/02-sparkle-gardens.png" alt="Marshmallow exploring Sparkle Gardens" width="1920" height="1080" loading="lazy">
+            <figcaption>Sparkle Gardens — gentle platforming and puzzles</figcaption>
+          </figure>
+          <figure>
+            <img src="bubble-paws/assets/05-coral-lagoon-giant.png" alt="Swimming beneath the gentle octopus giant in Coral Lagoon" width="1920" height="1080" loading="lazy">
+            <figcaption>Coral Lagoon — cheer up the sailor octopus giant</figcaption>
+          </figure>
+          <figure>
+            <img src="bubble-paws/assets/07-kingdom-map.png" alt="3D diorama map of the Rainbow Kingdom" width="1920" height="1080" loading="lazy">
+            <figcaption>A 3D diorama map with glowing paw-print trails</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="card" id="contact">
+        <h2>Support &amp; Privacy</h2>
+        <p>
+          Questions, feedback, or support requests? Reach Smiley Sofa Studio directly anytime.
+          Bubble Paws collects no personal information, shows no ads, and has no internet permission.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:smileysofastudio@gmail.com">smileysofastudio@gmail.com</a>
+          <a class="btn btn-secondary" href="bubble-paws/privacy-policy.html">Read Bubble Paws Privacy Policy</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Divan Cronje &middot; Smiley Sofa Studio. All rights reserved.</span>
+      <span>
+        <a href="bubble-paws/privacy-policy.html">Privacy Policy</a>
+        &middot;
+        <a href="mailto:smileysofastudio@gmail.com">Contact</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
