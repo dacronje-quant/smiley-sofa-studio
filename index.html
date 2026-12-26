@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smiley Sofa Studio — Bubble Paws: The Rainbow Kingdom</title>
   <meta name="description" content="Cozy, offline, ad-free games made for children and families. Home of Bubble Paws: The Rainbow Kingdom.">
+  <link rel="canonical" href="https://dacronje-quant.github.io/smiley-sofa-studio/">
+  <meta name="theme-color" content="#efe8ff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bubble Paws: The Rainbow Kingdom">
+  <meta property="og:description" content="A cozy offline kitten adventure for ages 4–10. Pay once. No ads or in-app purchases.">
+  <meta property="og:url" content="https://dacronje-quant.github.io/smiley-sofa-studio/">
+  <meta property="og:image" content="https://dacronje-quant.github.io/smiley-sofa-studio/bubble-paws/assets/feature-graphic-1024x500.png">
+  <meta property="og:image:alt" content="Bubble Paws: The Rainbow Kingdom">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="bubble-paws/assets/icon-512.png">
   <style>
     :root {
@@ -65,11 +74,16 @@
       font-size: 0.95rem;
     }
     nav a {
+      display: inline-block;
+      padding: 0.45rem 0.25rem;
       color: var(--accent-dark);
       text-decoration: none;
       font-weight: 600;
     }
     nav a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 3px; border-radius: 4px; }
+    .skip-link { position: absolute; left: -9999px; }
+    .skip-link:focus { left: 1rem; top: 1rem; background: #fff; color: var(--ink); padding: 0.75rem 1rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(44, 30, 61, 0.2); z-index: 10; }
     .hero {
       background: var(--card);
       border: 1px solid var(--border);
@@ -240,10 +254,11 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="wrap">
     <header>
       <a class="brand" href="./">
-        <img src="bubble-paws/assets/icon-512.png" alt="Bubble Paws icon" width="40" height="40">
+        <img src="bubble-paws/assets/icon-512.png" alt="" width="40" height="40">
         <span>Smiley Sofa Studio</span>
       </a>
       <nav aria-label="Primary">
@@ -254,7 +269,7 @@
       </nav>
     </header>
 
-    <main>
+    <main id="main">
       <article class="hero">
         <img class="hero-banner" src="bubble-paws/assets/feature-graphic-1024x500.png" alt="Bubble Paws: The Rainbow Kingdom" width="1024" height="500">
         <div class="hero-body">
@@ -269,10 +284,11 @@
               <li class="highlight">Ages 4–10</li>
               <li class="highlight">100% Offline</li>
               <li class="highlight">Paid Once</li>
-              <li>No Ads</li>
-              <li>No In-App Purchases</li>
+              <li class="highlight">No Ads</li>
+              <li class="highlight">No In-App Purchases</li>
               <li>No Data Collected</li>
             </ul>
+            <p style="margin:0.9rem 0 0;font-size:0.94rem;color:var(--muted);"><strong>Coming to Google Play.</strong> One upfront purchase, with no ads, subscriptions, or in-app purchases.</p>
           </div>
         </div>
       </article>
@@ -293,12 +309,16 @@
             <p>Cheer up shy, grumpy, and sleepy giants — including a sailor octopus, fountain elephant, and grumpy goose — with friendship bubbles.</p>
           </div>
           <div class="feature">
-            <h3>Parent-Locked Settings</h3>
+            <h3>Hold-to-Open Grown-Ups' Settings</h3>
             <p>Hold the locked gear icon to adjust music, sound effects, voice volume, puzzle and adventure difficulty, vibration, and touch controls.</p>
           </div>
           <div class="feature">
             <h3>Play Your Way</h3>
-            <p>Supports touch screens, Bluetooth gamepads, and keyboards. Progress is saved strictly on your device with no cloud backup or accounts.</p>
+            <p>Supports touch screens, Bluetooth gamepads, and keyboards. Progress is saved on your device, with no accounts or cloud backup.</p>
+          </div>
+          <div class="feature">
+            <h3>Good to Know</h3>
+            <p>Storyteller narration uses pre-recorded, AI-generated voice lines bundled in the app. The only Android permission is vibration, which can be turned off. Uninstalling the app erases saved progress.</p>
           </div>
         </div>
       </section>
